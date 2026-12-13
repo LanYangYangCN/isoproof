@@ -315,7 +315,9 @@ isoproof 0.1.0 · oncall-write-skew · 隔离级别阶梯
 | 项目 | 输入 | 输出 | 与 isoproof 的关系 |
 | --- | --- | --- | --- |
 | [Elle](https://github.com/jepsen-io/elle)（Jepsen） | 一段真实执行历史 | 这段历史是否可串行化、属于哪类异常 | 事后判定；需要先跑出历史，且不回答「该用哪一级」 |
-| `BOTIROFF-D/adya`（0★） | 一段执行历史 | 依赖图，检出 G0/G1a/G1b/G1c/G2-item | 事后判定；不含「枚举负载的所有交错」，也不给级别建议 |
+| [`aphyr/gretchen`](https://github.com/aphyr/gretchen)（66★） | 一段执行历史（寄存器上的读/写） | 用约束求解判定该历史是否可串行化 | 事后判定，且**没有谓词表示，明确说明无法验证幻读**；也不给级别建议 |
+| `changemyminds/Transaction-Isolation-Level-Issue`（19★） | 内置场景 + 真实数据库 | 一张「哪一级在哪个引擎下会出现哪种异常」的实测表 | 实测真实引擎；场景固定，不可换负载，结论依赖引擎版本 |
+| `BOTIROFF-D/adya`（0★） | 一段执行历史 | 依赖图，检出 G0/G1a/G1b/G1c/G2-item | 事后判定；不含「枚举负载的所有交错」 |
 | `ShabnamRad/VerIso`（3★，VLDB 2025） | 隔离级别协议的形式化模型 | 用 Isabelle/HOL 证明协议满足某级保证 | 协议级形式化；需要 Isabelle 工具链；不针对某份具体负载 |
 | `abdikadirjerry/js-mvcc-snapshot-isolation-studio`（2★） | 内置的单个场景 | React 动画演示写偏斜 | 教学演示；固定场景，不可换负载 |
 | `Haichennn/transaction-serializability-checker`（0★） | 终端输入的执行历史 | conflict-serializable 是/否 | 事后判定；只判可串行化，不建模隔离级别 |
@@ -323,6 +325,11 @@ isoproof 0.1.0 · oncall-write-skew · 隔离级别阶梯
 
 差别的实质：别人问「这段历史有没有问题」，isoproof 问「这份代码需要哪一级」。
 前者要你先把系统跑起来，后者在写代码的时候就能回答。
+
+还有一个更具体的差别值得指出：gretchen 的 README 自己写明「没有谓词表示，所以无法验证幻读」。
+幻读恰恰是「行锁 vs 谓词锁」这条分界线上的东西 —— 而 isoproof 的 `IS013` 和
+`rw-pred` 边就是为了这条线存在的。这不是功能多少的问题，是「哪一级够用」这个问题
+在缺了谓词之后根本没法回答。
 
 （竞品信息来自 2026-12 的 GitHub 检索与 README 正文核对；`isoproof` / `isolationproof` /
 `txproof` / `levelproof` / `isolation-audit` / `isolation-lint` 六个 npm 包名当时全部未注册。）

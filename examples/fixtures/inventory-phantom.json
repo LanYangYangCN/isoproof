@@ -1,0 +1,33 @@
+{
+  "name": "inventory-phantom",
+  "tables": {
+    "orders": {
+      "rows": [
+        { "id": 1, "customer": 7, "status": "closed" }
+      ]
+    }
+  },
+  "invariant": {
+    "kind": "count",
+    "table": "orders",
+    "where": { "column": "status", "equals": "open" },
+    "op": "<=",
+    "value": 1
+  },
+  "transactions": [
+    {
+      "id": "T1",
+      "steps": [
+        { "sql": "SELECT COUNT(*) FROM orders WHERE status = 'open'", "as": "n" },
+        { "sql": "INSERT INTO orders (id, customer, status) VALUES (2, 7, 'open')", "when": { "ref": "n", "op": "==", "value": 0 } }
+      ]
+    },
+    {
+      "id": "T2",
+      "steps": [
+        { "sql": "SELECT COUNT(*) FROM orders WHERE status = 'open'", "as": "n" },
+        { "sql": "INSERT INTO orders (id, customer, status) VALUES (3, 7, 'open')", "when": { "ref": "n", "op": "==", "value": 0 } }
+      ]
+    }
+  ]
+}

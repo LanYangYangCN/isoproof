@@ -1,0 +1,42 @@
+{
+  "name": "too-large",
+  "tables": {
+    "counters": {
+      "rows": [
+        { "id": 1, "value": 0 },
+        { "id": 2, "value": 0 }
+      ]
+    }
+  },
+  "invariant": { "kind": "sum", "table": "counters", "column": "value", "op": ">=", "value": 0 },
+  "transactions": [
+    { "id": "T1", "steps": [
+      { "sql": "UPDATE counters SET value = value + 1 WHERE id = 1" },
+      { "sql": "UPDATE counters SET value = value + 1 WHERE id = 2" },
+      { "sql": "UPDATE counters SET value = value + 1 WHERE id = 1" },
+      { "sql": "UPDATE counters SET value = value + 1 WHERE id = 2" },
+      { "sql": "UPDATE counters SET value = value + 1 WHERE id = 1" }
+    ] },
+    { "id": "T2", "steps": [
+      { "sql": "UPDATE counters SET value = value + 1 WHERE id = 2" },
+      { "sql": "UPDATE counters SET value = value + 1 WHERE id = 1" },
+      { "sql": "UPDATE counters SET value = value + 1 WHERE id = 2" },
+      { "sql": "UPDATE counters SET value = value + 1 WHERE id = 1" },
+      { "sql": "UPDATE counters SET value = value + 1 WHERE id = 2" }
+    ] },
+    { "id": "T3", "steps": [
+      { "sql": "UPDATE counters SET value = value + 1 WHERE id = 1" },
+      { "sql": "UPDATE counters SET value = value + 1 WHERE id = 2" },
+      { "sql": "UPDATE counters SET value = value + 1 WHERE id = 1" },
+      { "sql": "UPDATE counters SET value = value + 1 WHERE id = 2" },
+      { "sql": "UPDATE counters SET value = value + 1 WHERE id = 1" }
+    ] },
+    { "id": "T4", "steps": [
+      { "sql": "UPDATE counters SET value = value + 1 WHERE id = 2" },
+      { "sql": "UPDATE counters SET value = value + 1 WHERE id = 1" },
+      { "sql": "UPDATE counters SET value = value + 1 WHERE id = 2" },
+      { "sql": "UPDATE counters SET value = value + 1 WHERE id = 1" },
+      { "sql": "UPDATE counters SET value = value + 1 WHERE id = 2" }
+    ] }
+  ]
+}

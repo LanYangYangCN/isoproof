@@ -1,0 +1,26 @@
+{
+  "name": "broken-serially",
+  "tables": {
+    "accounts": {
+      "rows": [
+        { "id": 1, "balance": 100 },
+        { "id": 2, "balance": 50 }
+      ]
+    }
+  },
+  "invariant": { "kind": "sum", "table": "accounts", "column": "balance", "op": "==", "value": 999 },
+  "transactions": [
+    {
+      "id": "T1",
+      "steps": [
+        { "sql": "UPDATE accounts SET balance = balance + 10 WHERE id = 1" }
+      ]
+    },
+    {
+      "id": "T2",
+      "steps": [
+        { "sql": "UPDATE accounts SET balance = balance + 10 WHERE id = 2" }
+      ]
+    }
+  ]
+}

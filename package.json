@@ -1,0 +1,42 @@
+{
+  "name": "isoproof",
+  "version": "0.1.0",
+  "description": "Prove which transaction isolation level your workload actually needs. Enumerates every interleaving, finds the schedule that breaks your invariant, and names the weakest level that survives it. Zero dependencies, offline.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "isoproof": "bin/isoproof.mjs"
+  },
+  "main": "src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./rules": "./src/rules.mjs",
+    "./levels": "./src/levels.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "ARCHITECTURE.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "transaction",
+    "isolation-level",
+    "write-skew",
+    "snapshot-isolation",
+    "serializability",
+    "model-checking",
+    "zero-dependency"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "demo": "node examples/demo.mjs",
+    "sync": "node scripts/check-rules-sync.mjs",
+    "check:readme": "node scripts/check-readme-commands.mjs",
+    "mutate": "node scripts/mutate.mjs"
+  }
+}

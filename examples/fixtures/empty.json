@@ -1,0 +1,12 @@
+{
+  "name": "empty",
+  "tables": {
+    "accounts": {
+      "rows": [
+        { "id": 1, "balance": 100 }
+      ]
+    }
+  },
+  "invariant": { "kind": "sum", "table": "accounts", "column": "balance", "op": "==", "value": 100 },
+  "transactions": []
+}

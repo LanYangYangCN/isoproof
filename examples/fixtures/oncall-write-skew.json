@@ -1,0 +1,34 @@
+{
+  "name": "oncall-write-skew",
+  "tables": {
+    "doctors": {
+      "rows": [
+        { "id": 1, "on_call": 1 },
+        { "id": 2, "on_call": 1 }
+      ]
+    }
+  },
+  "invariant": {
+    "kind": "count",
+    "table": "doctors",
+    "where": { "column": "on_call", "equals": 1 },
+    "op": ">=",
+    "value": 1
+  },
+  "transactions": [
+    {
+      "id": "T1",
+      "steps": [
+        { "sql": "SELECT on_call FROM doctors WHERE id = 2", "as": "peer" },
+        { "sql": "UPDATE doctors SET on_call = 0 WHERE id = 1", "when": { "ref": "peer", "op": "==", "value": 1 } }
+      ]
+    },
+    {
+      "id": "T2",
+      "steps": [
+        { "sql": "SELECT on_call FROM doctors WHERE id = 1", "as": "peer" },
+        { "sql": "UPDATE doctors SET on_call = 0 WHERE id = 2", "when": { "ref": "peer", "op": "==", "value": 1 } }
+      ]
+    }
+  ]
+}

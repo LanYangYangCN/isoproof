@@ -1,0 +1,19 @@
+{
+  "name": "unsupported-delete",
+  "tables": {
+    "accounts": {
+      "rows": [
+        { "id": 1, "balance": 100 }
+      ]
+    }
+  },
+  "invariant": { "kind": "sum", "table": "accounts", "column": "balance", "op": "==", "value": 100 },
+  "transactions": [
+    {
+      "id": "T1",
+      "steps": [
+        { "sql": "DELETE FROM accounts WHERE id = 1" }
+      ]
+    }
+  ]
+}
